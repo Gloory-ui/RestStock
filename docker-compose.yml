@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: reststock-db
+    environment:
+      POSTGRES_DB: reststock
+      POSTGRES_USER: reststock
+      POSTGRES_PASSWORD: reststock
+    ports:
+      - "5433:5432"
+    volumes:
+      - reststock-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reststock -d reststock"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  reststock-data:
+

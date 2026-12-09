@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RestStock — сравнение палитр</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600&display=swap');
+    *{box-sizing:border-box} body{margin:0;padding:36px;background:#eef2f6;color:#0f172a;font:14px 'Open Sans',sans-serif} h1{margin:0;font:600 28px 'Poppins'} body>p{margin:6px 0 28px;color:#64748b}.grid{display:grid;grid-template-columns:repeat(3,minmax(320px,1fr));gap:22px}.option{--primary:#334155;--accent:#059669;--bg:#f8fafc;--fg:#0f172a;--border:#e2e8f0;overflow:hidden;border:1px solid #d5dce5;border-radius:18px;background:white;box-shadow:0 12px 30px rgba(15,23,42,.08)}.option.blue{--primary:#1e40af;--accent:#d97706;--fg:#172554;--border:#dbeafe}.option.teal{--primary:#0f766e;--accent:#ea580c;--fg:#0f172a;--border:#cbd5e1}.label{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:white;border-bottom:1px solid #e2e8f0}.label strong{font:600 16px 'Poppins'}.swatches{display:flex;gap:5px}.swatches i{width:20px;height:20px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #cbd5e1}.screen{display:grid;grid-template-columns:112px 1fr;min-height:570px;background:var(--bg)}aside{padding:18px 10px;background:var(--primary);color:white}.brand{display:flex;align-items:center;gap:7px;margin-bottom:24px;font-weight:700}.logo{display:grid;width:27px;height:27px;place-items:center;border-radius:8px;background:var(--accent);color:#001b12}.nav{display:grid;gap:4px}.nav span{padding:8px;border-radius:7px;color:rgba(255,255,255,.72);font-size:10px}.nav .active{background:rgba(255,255,255,.16);color:white;font-weight:700}.main{min-width:0}.top{display:flex;align-items:center;justify-content:space-between;padding:15px 17px;background:white;border-bottom:1px solid var(--border)}.top h2{margin:0;font:600 14px 'Poppins';color:var(--fg)}.top p{margin:2px 0 0;color:#64748b;font-size:8px}.cta{padding:7px 9px;border-radius:7px;background:var(--accent);color:#111;font-size:8px;font-weight:700}.content{padding:14px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.metric{padding:10px;background:white;border:1px solid var(--border);border-radius:9px}.metric span{display:block;color:#64748b;font-size:8px}.metric b{display:block;margin-top:3px;color:var(--fg);font-size:13px}.panel{margin-top:9px;background:white;border:1px solid var(--border);border-radius:9px;overflow:hidden}.panel h3{margin:0;padding:10px 11px;border-bottom:1px solid var(--border);font:600 10px 'Poppins';color:var(--fg)}table{width:100%;border-collapse:collapse;font-size:8px}th,td{padding:7px;border-bottom:1px solid var(--border);text-align:left}th{color:#64748b;background:#f8fafc}.badge{display:inline-block;padding:3px 5px;border-radius:20px;background:#fff7ed;color:#b45309;font-size:7px;font-weight:700}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:9px}.list{padding:8px 11px}.row{display:flex;justify-content:space-between;gap:5px;padding:7px 0;border-bottom:1px solid var(--border);font-size:8px}.row:last-child{border:0}.row span{color:#64748b}.recommend{color:var(--accent);font-weight:700}@media(max-width:1100px){.grid{grid-template-columns:1fr}.option{max-width:720px}.screen{min-height:480px}}@media(max-width:560px){body{padding:18px}.screen{grid-template-columns:84px 1fr}.metrics{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <h1>RestStock — три палитры</h1>
+  <p>Одинаковый дашборд, данные и типографика. Меняется только цветовая система.</p>
+  <div class="grid" id="grid"></div>
+  <template id="preview">
+    <article class="option">
+      <header class="label"><strong></strong><div class="swatches"></div></header>
+      <div class="screen">
+        <aside><div class="brand"><span class="logo">R</span>RestStock</div><div class="nav"><span class="active">Обзор</span><span>Поставки</span><span>Склад</span><span>Заказы</span><span>Блюда</span></div></aside>
+        <div class="main"><div class="top"><div><h2>Обзор склада</h2><p>Актуальное состояние продуктов и меню</p></div><span class="cta">+ Поставка</span></div><div class="content">
+          <div class="metrics"><div class="metric"><span>Общий остаток</span><b>32,5 кг</b></div><div class="metric"><span>Истекает</span><b>3 партии</b></div><div class="metric"><span>Стоп-лист</span><b>1 блюдо</b></div><div class="metric"><span>Поставки сегодня</span><b>2</b></div></div>
+          <section class="panel"><h3>Сроки требуют внимания</h3><table><tr><th>Продукт</th><th>Остаток</th><th>Годен до</th><th>Статус</th></tr><tr><td>Салат айсберг</td><td>1,5 кг</td><td>11.12</td><td><span class="badge">Истекает</span></td></tr><tr><td>Куриное филе</td><td>2 кг</td><td>12.12</td><td><span class="badge">Истекает</span></td></tr></table></section>
+          <div class="bottom"><section class="panel"><h3>Горячие предложения</h3><div class="list"><div class="row"><b>Цезарь</b><span class="recommend">до 10 порц.</span></div><div class="row"><span>Айсберг: 1 день</span></div></div></section><section class="panel"><h3>Стоп-лист</h3><div class="list"><div class="row"><b>Овощной салат</b><span>Нет сыра</span></div></div></section></div>
+        </div></div>
+      </div>
+    </article>
+  </template>
+  <script>
+    const variants=[
+      {name:'A · Slate Green',className:'',colors:['#334155','#059669','#F8FAFC']},
+      {name:'B · Blue Amber',className:'blue',colors:['#1E40AF','#D97706','#F8FAFC']},
+      {name:'C · Teal Orange',className:'teal',colors:['#0F766E','#EA580C','#F8FAFC']}
+    ];
+    const grid=document.querySelector('#grid');
+    variants.forEach(v=>{const node=document.querySelector('#preview').content.cloneNode(true);const card=node.querySelector('.option');if(v.className)card.classList.add(v.className);node.querySelector('.label strong').textContent=v.name;const sw=node.querySelector('.swatches');v.colors.forEach(c=>{const i=document.createElement('i');i.style.background=c;i.title=c;sw.append(i)});grid.append(node)});
+  </script>
+</body>
+</html>
+
