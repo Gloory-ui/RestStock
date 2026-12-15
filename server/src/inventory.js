@@ -13,7 +13,7 @@ export function allocateFefo(batches, requestedQuantity) {
   const allocations = [];
 
   for (const batch of [...batches].sort((a, b) => {
-    const dateCompare = String(a.expiresAt).localeCompare(String(b.expiresAt));
+    const dateCompare = new Date(a.expiresAt) - new Date(b.expiresAt);
     return dateCompare || Number(a.id) - Number(b.id);
   })) {
     if (remaining <= 0) break;

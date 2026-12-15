@@ -1,5 +1,6 @@
 import cors from 'cors';
 import express from 'express';
+import { fileURLToPath } from 'node:url';
 import { pool } from './db.js';
 import {
   batchStatus,
@@ -245,6 +246,11 @@ app.post('/api/orders', async (request, response, next) => {
     next(error);
   }
 });
+
+if (process.env.NODE_ENV === 'production') {
+  const clientDist = fileURLToPath(new URL('../../client/dist/', import.meta.url));
+  app.use(express.static(clientDist));
+}
 
 app.use((_request, response) => {
   response.status(404).json({ message: 'Маршрут не найден' });

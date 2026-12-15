@@ -1,29 +1,24 @@
 # RestStock
 
-Учебный веб-сервис для учёта ресторанного склада: поставки и партии, сроки годности, заказы, FEFO-списание, стоп-лист и рекомендации блюд.
+RestStock ведёт склад ресторана. В нём можно принять поставку, посмотреть остатки по партиям и оформить заказ. Система списывает сначала продукты с ближайшим сроком годности и показывает, каких блюд сейчас нет в наличии.
 
-## Стек
+[Открыть RestStock](https://reststock.kogostore.ru/)
 
-- React + Vite
-- Node.js + Express
-- PostgreSQL 17
-- Docker Compose
-- Vitest + Supertest
+Интерфейс написан на React и собирается Vite. Express обслуживает API, данные хранятся в PostgreSQL 17.
 
-## Быстрый запуск
+## Локальный запуск
 
-Требуются Node.js 20+ и Docker Desktop.
+Для запуска нужны Node.js 24 и Docker Compose. Дождитесь, пока PostgreSQL примет подключения, прежде чем запускать настройку базы.
 
 ```bash
-docker compose up -d db
+docker compose up -d --wait db
 npm run install:all
 npm install
 npm run db:setup --prefix server
 npm run dev
 ```
 
-Интерфейс: http://localhost:5173  
-API: http://localhost:3001/api/health
+[Интерфейс](http://localhost:5173) · [Проверка API и базы](http://localhost:3001/api/health)
 
 Для остановки базы:
 
@@ -47,6 +42,15 @@ docker compose down
 - Списание идёт от самой ранней пригодной партии к более поздним.
 - Горячие предложения используют блюда с продуктами, срок которых истекает в ближайшие три дня.
 
-Архитектура и сценарии находятся в папке `docs`. Выбранное визуальное направление зафиксировано в `design-preview/future-glass.html`; раннее сравнение цветов сохранено в `design-preview/palettes.html`.
+## Проверки
 
+```bash
+npm test
+npm run build
+npm run test:acceptance --prefix server
+```
+
+Для последней команды нужна запущенная PostgreSQL. Проверка создаёт временную схему и удаляет её после прогона.
+
+[Архитектура](docs/ARCHITECTURE.md) · [Путь пользователя](docs/USER_FLOW.md) · [Макет интерфейса](design-preview/matte.html)
 

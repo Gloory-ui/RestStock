@@ -1,5 +1,7 @@
+const apiOrigin = (import.meta.env.VITE_API_ORIGIN || '').replace(/\/+$/, '');
+
 export async function api(path, options = {}) {
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${apiOrigin}/api${path}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -14,6 +16,13 @@ export async function api(path, options = {}) {
     throw error;
   }
   return payload;
+}
+
+export function localDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
 export function formatDate(value) {

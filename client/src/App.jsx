@@ -14,7 +14,13 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { api, formatDate, formatDateTime, formatQuantity } from './api.js';
+import { api, formatDate, formatDateTime, formatQuantity, localDateKey } from './api.js';
+
+const pluralRules = new Intl.PluralRules('ru');
+
+function countLabel(count, forms) {
+  return `${count} ${forms[pluralRules.select(count)]}`;
+}
 
 const navigation = [
   { id: 'dashboard', label: 'Обзор', icon: LayoutDashboard },
@@ -107,16 +113,16 @@ function Dashboard({ revision, onNavigate }) {
       {({ stock, batches, stopList, recommendations, deliveries }) => {
         const total = stock.reduce((sum, item) => sum + item.availableQuantity, 0);
         const expiring = batches.filter((batch) => batch.status === 'expiring');
-        const today = new Date().toISOString().slice(0, 10);
+        const today = localDateKey();
         const todayDeliveries = deliveries.filter(
-          (delivery) => String(delivery.receivedAt).slice(0, 10) === today,
+          (delivery) => localDateKey(new Date(delivery.receivedAt)) === today,
         );
         return (
           <>
             <section className="metrics" aria-label="Сводные показатели">
               <Metric icon={Boxes} label="Общий остаток" value={formatQuantity(total, 'кг')} tone="primary" />
-              <Metric icon={Clock3} label="Истекает" value={`${expiring.length} партий`} tone="warning" />
-              <Metric icon={AlertTriangle} label="Стоп-лист" value={`${stopList.length} блюда`} tone="danger" />
+              <Metric icon={Clock3} label="Истекает" value={countLabel(expiring.length, { one: 'партия', few: 'партии', many: 'партий' })} tone="warning" />
+              <Metric icon={AlertTriangle} label="Стоп-лист" value={countLabel(stopList.length, { one: 'блюдо', few: 'блюда', many: 'блюд' })} tone="danger" />
               <Metric icon={PackageCheck} label="Поставки сегодня" value={todayDeliveries.length} tone="info" />
             </section>
 
@@ -201,7 +207,7 @@ function Deliveries({ revision, onChanged }) {
     const [products, deliveries] = await Promise.all([api('/products'), api('/deliveries')]);
     return { products, deliveries };
   }, [revision]);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDateKey();
   const [form, setForm] = useState({ number: '', receivedAt: today, items: [{ productId: '', quantity: '', expiresAt: '' }] });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -211,10 +217,10 @@ function Deliveries({ revision, onChanged }) {
       const items = current.items.map((item, itemIndex) => itemIndex === index ? { ...item, [field]: value } : item);
       if (field === 'productId' && value) {
         const product = products.find((entry) => entry.id === Number(value));
-        if (product && !items[index].expiresAt) {
+        if (product && current.receivedAt && !items[index].expiresAt) {
           const date = new Date(`${current.receivedAt}T00:00:00`);
           date.setDate(date.getDate() + product.defaultShelfLifeDays);
-          items[index].expiresAt = date.toISOString().slice(0, 10);
+          items[index].expiresAt = localDateKey(date);
         }
       }
       return { ...current, items };
@@ -264,7 +270,7 @@ function Deliveries({ revision, onChanged }) {
 
           <section className="panel">
             <PanelHeader title="Последние поставки" />
-            {deliveries.length ? <div className="list">{deliveries.map((delivery) => <div className="list-item" key={delivery.id}><div><strong>{delivery.number}</strong><span>{formatDate(delivery.receivedAt)} · {delivery.batchCount} партий</span></div><span className="number-chip">{formatQuantity(delivery.totalQuantity, 'кг')}</span></div>)}</div> : <Empty title="Поставок пока нет" text="Создайте первую поставку в форме" />}
+            {deliveries.length ? <div className="list">{deliveries.map((delivery) => <div className="list-item" key={delivery.id}><div><strong>{delivery.number}</strong><span>{formatDate(delivery.receivedAt)} · {countLabel(delivery.batchCount, { one: 'партия', few: 'партии', many: 'партий' })}</span></div><span className="number-chip">{formatQuantity(delivery.totalQuantity, 'кг')}</span></div>)}</div> : <Empty title="Поставок пока нет" text="Создайте первую поставку в форме" />}
           </section>
         </div>
       )}
@@ -363,13 +369,12 @@ export function App() {
   return (
     <div className="app-shell">
       <aside className={`sidebar ${mobileOpen ? 'sidebar--open' : ''}`}>
-        <div className="brand"><img className="brand-mark" src="/reststock-logo.svg" alt="" /><div><strong>RestStock</strong><small>restaurant control</small></div><button className="sidebar-close" aria-label="Закрыть меню" onClick={() => setMobileOpen(false)}><X size={22}/></button></div>
+        <div className="brand"><div><strong>RestStock</strong></div><button className="sidebar-close" aria-label="Закрыть меню" onClick={() => setMobileOpen(false)}><X size={22}/></button></div>
         <nav aria-label="Основная навигация">{navigation.map(({id,label,icon:Icon}) => <button key={id} className={page===id?'active':''} aria-current={page===id?'page':undefined} onClick={() => navigate(id)}><Icon size={20}/><span>{label}</span></button>)}</nav>
-        <div className="sidebar__footer"><span className="health-dot"/>Система работает</div>
       </aside>
       {mobileOpen && <button className="backdrop" aria-label="Закрыть меню" onClick={() => setMobileOpen(false)} />}
       <main>
-        <header className="topbar"><div className="topbar__title"><button className="menu-button" aria-label="Открыть меню" onClick={() => setMobileOpen(true)}><Menu size={22}/></button><div><h1>{title}</h1><p>{subtitle}</p></div></div><div className="topbar__actions"><span className="system-pill"><span /> Live inventory</span>{page!=='deliveries'&&<button className="primary-button" onClick={() => navigate('deliveries')}><Plus size={18}/>Добавить поставку</button>}</div></header>
+        <header className="topbar"><div className="topbar__title"><button className="menu-button" aria-label="Открыть меню" onClick={() => setMobileOpen(true)}><Menu size={22}/></button><div><h1>{title}</h1><p>{subtitle}</p></div></div><div className="topbar__actions">{page!=='deliveries'&&<button className="primary-button" onClick={() => navigate('deliveries')}><Plus size={18}/>Добавить поставку</button>}</div></header>
         <div className="page-content" key={page}>{content}</div>
       </main>
       {notice && <div className="toast" role="status"><PackageCheck size={20}/>{notice}</div>}
