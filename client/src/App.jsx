@@ -85,7 +85,7 @@ function StatusBadge({ status }) {
 
 function Empty({ title, text }) {
   return (
-    <div className="empty" role="status" aria-live="polite">
+    <div className="empty">
       <ClipboardList size={28} aria-hidden="true" />
       <strong>{title}</strong>
       <span>{text}</span>
