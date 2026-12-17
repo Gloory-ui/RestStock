@@ -200,6 +200,3 @@ input:hover, select:hover { border-color: var(--accent); }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-
-/* Empty state: spacing, centering and subtle background */
-.empty { padding: 24px; text-align: center; border-radius: 8px; background: #f9f9f9; }
